@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAB – Centre D'Apprentissage De Belloc | Haïti</title>
+<meta name="description" content="Centre D'Apprentissage De Belloc – Former, Éclairer, Transformer les jeunes haïtiens à travers l'éducation professionnelle et l'innovation communautaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F4C400;
+    --red: #C62828;
+    --green: #2E7D32;
+    --white: #FFFFFF;
+    --dark: #1a1a1a;
+    --gold-light: #FFD740;
+    --red-dark: #8B0000;
+    --green-light: #4CAF50;
+    --bg-light: #FAFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-light);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--yellow);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 30px rgba(196,40,40,0.1);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  .nav-logo img { height: 52px; width: auto; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--dark);
+    font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--red);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--red); color: white;
+    padding: 10px 24px; border-radius: 50px;
+    font-weight: 700; font-size: 0.85rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(198,40,40,0.35); }
+
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 26px; height: 2px; background: var(--dark); transition: 0.3s; }
+
+  /* ========== HERO ========== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a0a00 0%, #3d0f0f 30%, #1a1a00 60%, #0a1a0a 100%);
+  }
+
+  .hero-orb1 {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(244,196,0,0.3) 0%, transparent 70%);
+    top: -100px; right: -100px; border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-orb2 {
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(198,40,40,0.25) 0%, transparent 70%);
+    bottom: 50px; left: 10%; border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+  .hero-orb3 {
+    position: absolute; width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(46,125,50,0.2) 0%, transparent 70%);
+    top: 40%; left: 60%; border-radius: 50%;
+    animation: pulse 7s ease-in-out infinite 2s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(244,196,0,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-text { color: white; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,196,0,0.15); border: 1px solid rgba(244,196,0,0.4);
+    color: var(--yellow); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; display: inline-block; animation: blink 1.5s infinite; }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  h1.hero-title .accent-yellow { color: var(--yellow); }
+  h1.hero-title .accent-red { color: #FF6B6B; }
+
+  .hero-subtitle {
+    font-size: 1.05rem; line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--yellow), #E6B800);
+    color: var(--dark); padding: 15px 32px;
+    border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(244,196,0,0.4); }
+
+  .btn-secondary {
+    background: transparent; color: white;
+    padding: 15px 32px; border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.4);
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-card-stack {
+    position: relative; width: 380px; height: 420px;
+  }
+
+  .hero-stat-card {
+    position: absolute;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px 24px;
+    color: white;
+  }
+
+  .hero-stat-card.main {
+    width: 280px; height: 340px;
+    top: 0; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(145deg, rgba(244,196,0,0.12), rgba(198,40,40,0.08));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+
+  .hero-stat-card.main .logo-display {
+    width: 160px; height: 160px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 40px rgba(244,196,0,0.3);
+  }
+
+  .hero-stat-card.main .logo-display img { width: 140px; height: auto; }
+
+  .hero-stat-card.main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 0.3rem;
+  }
+  .hero-stat-card.main p { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+  .hero-mini-card {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: white; text-align: center;
+  }
+
+  .hero-mini-card.c1 { bottom: 30px; left: 0; }
+  .hero-mini-card.c2 { bottom: 30px; right: 0; }
+  .hero-mini-card.c3 { top: 20px; right: -10px; }
+
+  .hero-mini-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--yellow);
+    line-height: 1;
+  }
+  .hero-mini-card .label { font-size: 0.72rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5); font-size: 0.75rem;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  }
+
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section { padding: 100px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-badge {
+    display: inline-block;
+    background: rgba(244,196,0,0.12); border: 1px solid rgba(244,196,0,0.3);
+    color: var(--red); padding: 5px 16px;
+    border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: #555; line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ========== STATS BAR ========== */
+  #stats {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    padding: 50px 5%; color: white;
+  }
+
+  .stats-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--yellow); line-height: 1;
+  }
+  .stat-item .label { font-size: 0.85rem; opacity: 0.85; margin-top: 6px; }
+
+  /* ========== ABOUT ========== */
+  #about { background: var(--bg-light); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-main-img {
+    width: 100%; border-radius: 24px;
+    background: linear-gradient(145deg, var(--yellow), var(--red));
+    height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .about-main-img::before {
+    content: '📚';
+    font-size: 8rem;
+    opacity: 0.3;
+    position: absolute;
+  }
+
+  .about-main-img .about-img-content {
+    text-align: center; color: white; padding: 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .about-main-img .about-img-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; margin-bottom: 0.5rem;
+  }
+
+  .about-float-card {
+    position: absolute; bottom: -20px; right: -20px;
+    background: white; border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .about-float-card .icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--yellow), #E6B800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .about-float-card strong { display: block; font-size: 1.2rem; }
+  .about-float-card span { font-size: 0.8rem; color: #888; }
+
+  .about-text .verse {
+    background: linear-gradient(135deg, rgba(244,196,0,0.1), rgba(198,40,40,0.08));
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    font-style: italic;
+    color: var(--dark);
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+
+  .pillar {
+    background: white; border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-bottom: 3px solid var(--yellow);
+    transition: transform 0.2s;
+  }
+  .pillar:hover { transform: translateY(-4px); }
+
+  .pillar .icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .pillar h4 { font-size: 0.9rem; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+  .pillar p { font-size: 0.8rem; color: #666; line-height: 1.5; }
+
+  /* ========== FORMATIONS ========== */
+  #formations { background: white; }
+
+  .formations-header { text-align: center; margin-bottom: 4rem; }
+
+  .formations-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+
+  .formation-card {
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+    cursor: pointer;
+  }
+  .formation-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+
+  .card-visual {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+
+  .card-visual.info { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+  .card-visual.seri { background: linear-gradient(135deg, #E65100, #BF360C); }
+  .card-visual.cosm { background: linear-gradient(135deg, #AD1457, #880E4F); }
+  .card-visual.cout { background: linear-gradient(135deg, #4A148C, #311B92); }
+  .card-visual.angl { background: linear-gradient(135deg, #00695C, #004D40); }
+
+  .card-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.15), transparent 60%);
+  }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-tag {
+    display: inline-block;
+    background: rgba(198,40,40,0.08); color: var(--red);
+    padding: 3px 12px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 0.4rem;
+  }
+
+  .card-body p { font-size: 0.85rem; color: #666; line-height: 1.6; margin-bottom: 1rem; }
+
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem; border-top: 1px solid #f0f0f0;
+  }
+
+  .duration {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; color: #888; font-weight: 500;
+  }
+
+  .btn-card {
+    background: var(--dark); color: white;
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600;
+    border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-card:hover { background: var(--red); }
+
+  /* ========== LIGHT OF LIFE ========== */
+  #solar {
+    position: relative;
+    background: linear-gradient(160deg, #0d1f0d, #1a3a1a, #0f2f0f);
+    color: white; overflow: hidden;
+  }
+
+  .solar-bg-orbs {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .solar-orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,196,0,0.15), transparent 70%);
+  }
+
+  .solar-orb.s1 { width: 500px; height: 500px; top: -100px; right: -100px; }
+  .solar-orb.s2 { width: 300px; height: 300px; bottom: 50px; left: 20%; }
+
+  .solar-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;
+  }
+
+  .solar-verse {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-style: italic;
+    color: var(--yellow); line-height: 1.4;
+    margin: 2rem 0;
+    position: relative; padding-left: 20px;
+  }
+  .solar-verse::before {
+    content: '"'; position: absolute; left: 0; top: -10px;
+    font-size: 4rem; color: rgba(244,196,0,0.2); line-height: 1;
+  }
+  .solar-verse span { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 8px; font-style: normal; font-family: 'DM Sans', sans-serif; }
+
+  .solar-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+
+  .solar-feat {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(244,196,0,0.2);
+    border-radius: 14px; padding: 16px;
+  }
+  .solar-feat .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .solar-feat h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--yellow); }
+  .solar-feat p { font-size: 0.78rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .solar-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+
+  .solar-stat {
+    text-align: center;
+    background: rgba(244,196,0,0.08); border: 1px solid rgba(244,196,0,0.15);
+    border-radius: 20px; padding: 28px 16px;
+  }
+
+  .solar-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--yellow);
+  }
+  .solar-stat .label { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  .solar-panels-visual {
+    margin-top: 2rem;
+    background: rgba(255,255,255,0.04); border-radius: 20px;
+    padding: 30px; text-align: center;
+    border: 1px solid rgba(244,196,0,0.15);
+  }
+
+  .solar-panel-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+  .solar-panels-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .solar-panels-visual p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+  /* ========== GALLERY ========== */
+  #gallery { background: var(--bg-light); }
+
+  .gallery-header { text-align: center; margin-bottom: 3rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 200px);
+    gap: 12px;
+  }
+
+  .gallery-item {
+    border-radius: 16px; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.02); z-index: 10; }
+
+  .gallery-item.large { grid-column: span 2; grid-row: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+
+  .gallery-img {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover .gallery-img { transform: scale(1.1); }
+
+  .g1 { background: linear-gradient(135deg, #1565C0, #1976D2); }
+  .g2 { background: linear-gradient(135deg, var(--yellow), #E6B800); }
+  .g3 { background: linear-gradient(135deg, var(--red), #D32F2F); }
+  .g4 { background: linear-gradient(135deg, #4A148C, #6A1B9A); }
+  .g5 { background: linear-gradient(135deg, #00695C, #00897B); }
+  .g6 { background: linear-gradient(135deg, #E65100, #F57C00); }
+  .g7 { background: linear-gradient(135deg, var(--green), #388E3C); }
+  .g8 { background: linear-gradient(135deg, #AD1457, #C2185B); }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: flex-end;
+    padding: 16px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay span {
+    color: white; font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* ========== TESTIMONIALS ========== */
+  #testimonials { background: white; }
+
+  .testi-header { text-align: center; margin-bottom: 3rem; }
+
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .testi-card {
+    background: var(--bg-light); border-radius: 20px;
+    padding: 28px; position: relative;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testi-card:hover { border-color: var(--yellow); transform: translateY(-5px); }
+
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 0.8;
+    color: var(--yellow); opacity: 0.3;
+    position: absolute; top: 16px; right: 24px;
+  }
+
+  .stars { color: var(--yellow); font-size: 1rem; margin-bottom: 1rem; }
+
+  .testi-text { font-size: 0.9rem; line-height: 1.7; color: #444; margin-bottom: 1.5rem; font-style: italic; }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .author-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+
+  .av1 { background: linear-gradient(135deg, var(--yellow), #E6B800); }
+  .av2 { background: linear-gradient(135deg, var(--red), #D32F2F); }
+  .av3 { background: linear-gradient(135deg, var(--green), #388E3C); }
+  .av4 { background: linear-gradient(135deg, #1565C0, #1976D2); }
+  .av5 { background: linear-gradient(135deg, #4A148C, #6A1B9A); }
+  .av6 { background: linear-gradient(135deg, #AD1457, #C2185B); }
+
+  .author-info strong { display: block; font-size: 0.9rem; }
+  .author-info span { font-size: 0.78rem; color: #888; }
+
+  /* ========== CONTACT ========== */
+  #contact {
+    background: linear-gradient(160deg, var(--dark) 0%, #2a1a0a 50%, #1a0a0a 100%);
+    color: white;
+  }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1200px; margin: 0 auto; }
+
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; margin-bottom: 1rem; color: var(--yellow);
+  }
+
+  .contact-info p { color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 2rem; }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 16px 20px;
+  }
+
+  .contact-item .ci-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--yellow), #E6B800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .contact-item strong { display: block; font-size: 0.85rem; opacity: 0.6; margin-bottom: 2px; }
+  .contact-item span { font-size: 0.95rem; }
+
+  .contact-form {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 36px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 1.5rem; color: white;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block; font-size: 0.82rem;
+    color: rgba(255,255,255,0.6); margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 12px 16px;
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--yellow); }
+
+  .form-group select option { background: var(--dark); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-submit {
+    width: 100%; background: linear-gradient(135deg, var(--yellow), #E6B800);
+    color: var(--dark); padding: 15px; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .map-container {
+    margin-top: 2rem; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1); height: 200px;
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px; color: rgba(255,255,255,0.5);
+  }
+
+  .map-container .map-icon { font-size: 2.5rem; }
+  .map-container p { font-size: 0.85rem; }
+
+  .social-links {
+    display: flex; gap: 12px; margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: white; padding: 10px 18px; border-radius: 10px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.15); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--green);
+    color: white; padding: 60px 5% 30px;
+  }
+
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .footer-brand img { height: 60px; width: auto; margin-bottom: 1rem; filter: brightness(0) invert(1); }
+
+  .footer-brand p { font-size: 0.85rem; opacity: 0.8; line-height: 1.7; max-width: 260px; }
+
+  .footer-col h4 {
+    font-weight: 700; margin-bottom: 1rem; color: var(--yellow);
+    font-size: 0.9rem; letter-spacing: 0.04em;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 30px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; opacity: 0.7;
+  }
+
+  .footer-bottom-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; color: var(--yellow);
+  }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid, .solar-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .formations-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.large { grid-column: span 2; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .solar-stats { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 600px) {
+    .formations-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.large { grid-column: span 1; }
+    .pillars { grid-template-columns: 1fr; }
+    .solar-features { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    section { padding: 70px 5%; }
+  }
+
+  /* ========== MOBILE MENU ========== */
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0;
+    background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    padding: 20px; z-index: 999;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--dark); text-decoration: none; font-weight: 500; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+  .mobile-menu .mob-cta { background: var(--red); color: white; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700; border: none; }
+
+  /* ========== COUNTER ANIMATION ========== */
+  .counter { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="/mnt/user-data/uploads/CAB_LOGO.jpg" alt="CAB Logo" onerror="this.style.display='none'">
+    <span>CAB</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#solar">Light of Life</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#testimonials">Témoignages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">S'inscrire</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">À propos</a>
+  <a href="#formations" onclick="toggleMenu()">Formations</a>
+  <a href="#solar" onclick="toggleMenu()">Light of Life</a>
+  <a href="#gallery" onclick="toggleMenu()">Galerie</a>
+  <a href="#testimonials" onclick="toggleMenu()">Témoignages</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="toggleMenu()">S'inscrire maintenant</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-orb3"></div>
+  <div class="hero-pattern"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span>Belloc, Haïti • Depuis 2010</div>
+      <h1 class="hero-title">
+        Former.<br>
+        <span class="accent-yellow">Éclairer.</span><br>
+        <span class="accent-red">Transformer.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Le Centre D'Apprentissage De Belloc (CAB) forme les jeunes et soutient les familles haïtiennes à travers l'éducation, les métiers professionnels et l'innovation communautaire.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">✏️ S'inscrire</a>
+        <a href="#formations" class="btn-secondary">📚 Nos programmes</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-stat-card main">
+          <div class="logo-display">
+            <img src="/mnt/user-data/uploads/CAB_LOGO.jpg" alt="CAB" onerror="this.parentElement.innerHTML='🎓'">
+          </div>
+          <h3>Centre D'Apprentissage</h3>
+          <p>De Belloc – Haïti</p>
+        </div>
+        <div class="hero-mini-card c1">
+          <div class="num">500+</div>
+          <div class="label">Diplômés</div>
+        </div>
+        <div class="hero-mini-card c2">
+          <div class="num">5</div>
+          <div class="label">Programmes</div>
+        </div>
+        <div class="hero-mini-card c3">
+          <div class="num">☀️</div>
+          <div class="label">Light of Life</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="num"><span class="counter" data-target="500">0</span>+</div>
+      <div class="label">Étudiants formés</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span class="counter" data-target="5">0</span></div>
+      <div class="label">Programmes professionnels</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span class="counter" data-target="200">0</span>+</div>
+      <div class="label">Familles éclairées (solaire)</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span class="counter" data-target="10">0</span>+</div>
+      <div class="label">Années d'impact</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-img">
+          <div class="about-img-content">
+            <div style="font-size:5rem;margin-bottom:0.5rem">🎓</div>
+            <h3>Centre D'Apprentissage De Belloc</h3>
+            <p style="opacity:0.85;font-size:0.9rem">Haïti • Proverbes 2:6</p>
+          </div>
+        </div>
+        <div class="about-float-card">
+          <div class="icon">🌟</div>
+          <div>
+            <strong>École & Communauté</strong>
+            <span>Transformer des vies</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <div class="section-badge">À propos de CAB</div>
+        <h2 class="section-title">Une école qui<br>transforme des vies</h2>
+        <p class="section-sub">
+          Le Centre D'Apprentissage De Belloc est bien plus qu'une école : c'est un moteur de changement social en Haïti. Nous croyons que l'éducation est la clé qui ouvre toutes les portes.
+        </p>
+
+        <div class="verse">
+          "Car l'Éternel donne la sagesse ; de sa bouche sortent la connaissance et l'intelligence." — Proverbes 2:6
+        </div>
+
+        <p style="font-size:0.9rem;color:#555;line-height:1.7;margin-bottom:1.5rem">
+          Fondé au cœur de Belloc Fond'Oies, CAB aide les jeunes Haïtiens à acquérir des compétences professionnelles concrètes, à développer leur autonomie et à contribuer activement au développement de leur communauté.
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="icon">📖</div>
+            <h4>Éducation</h4>
+            <p>Formation professionnelle de qualité adaptée aux besoins locaux</p>
+          </div>
+          <div class="pillar">
+            <div class="icon">💪</div>
+            <h4>Autonomie</h4>
+            <p>Outiller chaque étudiant pour construire sa propre réussite</p>
+          </div>
+          <div class="pillar">
+            <div class="icon">🤝</div>
+            <h4>Communauté</h4>
+            <p>Renforcer les liens et soutenir les familles haïtiennes</p>
+          </div>
+          <div class="pillar">
+            <div class="icon">🚀</div>
+            <h4>Innovation</h4>
+            <p>Des solutions modernes pour les défis de demain</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATIONS -->
+<section id="formations">
+  <div class="container">
+    <div class="formations-header reveal">
+      <div class="section-badge">Nos Programmes</div>
+      <h2 class="section-title">Des formations qui<br>ouvrent des portes</h2>
+      <p class="section-sub" style="margin:0 auto">Cinq programmes professionnels conçus pour donner à nos étudiants les outils nécessaires pour réussir dans le monde moderne.</p>
+    </div>
+
+    <div class="formations-grid">
+
+      <div class="formation-card reveal">
+        <div class="card-visual info">💻</div>
+        <div class="card-body">
+          <span class="card-tag">TECHNOLOGIE</span>
+          <h3>Informatique Bureautique</h3>
+          <p>Maîtrisez les outils informatiques essentiels : traitement de texte, tableurs, internet et compétences numériques professionnelles.</p>
+          <div class="card-footer">
+            <span class="duration">⏱ 6 mois</span>
+            <button class="btn-card" onclick="scrollToContact()">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="card-visual seri">🎨</div>
+        <div class="card-body">
+          <span class="card-tag">ARTS & MÉTIERS</span>
+          <h3>Sérigraphie</h3>
+          <p>Apprenez l'art de l'impression sur textiles et matériaux. Une compétence créative et commerciale très demandée.</p>
+          <div class="card-footer">
+            <span class="duration">⏱ 3 mois</span>
+            <button class="btn-card" onclick="scrollToContact()">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="card-visual cosm">💄</div>
+        <div class="card-body">
+          <span class="card-tag">BEAUTÉ</span>
+          <h3>Cosmétologie</h3>
+          <p>Formation professionnelle complète en soins de beauté, coiffure et esthétique pour une carrière florissante.</p>
+          <div class="card-footer">
+            <span class="duration">⏱ Formation complète</span>
+            <button class="btn-card" onclick="scrollToContact()">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="card-visual cout">🧵</div>
+        <div class="card-body">
+          <span class="card-tag">ARTISANAT</span>
+          <h3>Couture</h3>
+          <p>Du dessin à la confection : maîtrisez l'art de la couture et créez votre propre entreprise textile locale.</p>
+          <div class="card-footer">
+            <span class="duration">⏱ 12 mois</span>
+            <button class="btn-card" onclick="scrollToContact()">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="formation-card reveal">
+        <div class="card-visual angl">🌍</div>
+        <div class="card-body">
+          <span class="card-tag">LANGUES</span>
+          <h3>Anglais</h3>
+          <p>Communication internationale pratique et professionnelle. Ouvrez les portes du monde avec la maîtrise de l'anglais.</p>
+          <div class="card-footer">
+            <span class="duration">⏱ Formation pratique</span>
+            <button class="btn-card" onclick="scrollToContact()">En savoir plus</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Card -->
+      <div class="formation-card reveal" style="background:linear-gradient(135deg,var(--yellow),#E6B800);cursor:pointer" onclick="scrollToContact()">
+        <div style="padding:3rem 2rem;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
+          <div style="font-size:3rem">✨</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dark)">Prêt à transformer votre avenir ?</h3>
+          <p style="font-size:0.85rem;color:rgba(0,0,0,0.65);line-height:1.6">Rejoignez des centaines d'étudiants qui ont déjà choisi CAB.</p>
+          <div style="background:var(--dark);color:white;padding:12px 28px;border-radius:50px;font-weight:700;font-size:0.9rem">S'inscrire maintenant →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIGHT OF LIFE -->
+<section id="solar">
+  <div class="solar-bg-orbs">
+    <div class="solar-orb s1"></div>
+    <div class="solar-orb s2"></div>
+  </div>
+
+  <div class="solar-grid">
+    <div class="reveal">
+      <div class="section-badge" style="background:rgba(244,196,0,0.15);color:var(--yellow)">Projet Communautaire</div>
+      <h2 class="section-title" style="color:white">Light of Life –<br>Programme Solaire</h2>
+
+      <div class="solar-verse">
+        Je suis la lumière du monde.
+        <span>— Jean 8:12</span>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.75);line-height:1.8;margin-bottom:1.5rem;font-size:0.95rem">
+        CAB aide les familles rurales haïtiennes à obtenir l'électricité grâce à des systèmes solaires accessibles avec des paiements mensuels sur 36 mois. Parce que la lumière est un droit, pas un luxe.
+      </p>
+
+      <div class="solar-features">
+        <div class="solar-feat">
+          <div class="icon">☀️</div>
+          <h4>Énergie Solaire</h4>
+          <p>Systèmes photovoltaïques installés par nos techniciens formés</p>
+        </div>
+        <div class="solar-feat">
+          <div class="icon">🏡</div>
+          <h4>Aide Familiale</h4>
+          <p>Accessibilité avec paiements mensuels sur 36 mois</p>
+        </div>
+        <div class="solar-feat">
+          <div class="icon">🌱</div>
+          <h4>Développement Durable</h4>
+          <p>Énergie propre pour les communautés rurales haïtiennes</p>
+        </div>
+        <div class="solar-feat">
+          <div class="icon">💡</div>
+          <h4>Dignité & Autonomie</h4>
+          <p>Redonner de l'espoir et de l'indépendance aux familles</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="solar-stats">
+        <div class="solar-stat">
+          <div class="num">200+</div>
+          <div class="label">Familles éclairées</div>
+        </div>
+        <div class="solar-stat">
+          <div class="num">36</div>
+          <div class="label">Mois de paiement</div>
+        </div>
+        <div class="solar-stat">
+          <div class="num">100%</div>
+          <div class="label">Énergie propre</div>
+        </div>
+      </div>
+
+      <div class="solar-panels-visual">
+        <div class="solar-panel-icon">☀️⚡🏡</div>
+        <h3>Systèmes Solaires Familiaux</h3>
+        <p>De l'énergie solaire pour chaque foyer haïtien dans le besoin</p>
+        <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center">
+          <div style="background:rgba(244,196,0,0.15);border:1px solid rgba(244,196,0,0.3);padding:8px 16px;border-radius:50px;font-size:0.8rem;color:rgba(255,255,255,0.8)">🔆 Panneaux solaires</div>
+          <div style="background:rgba(244,196,0,0.15);border:1px solid rgba(244,196,0,0.3);padding:8px 16px;border-radius:50px;font-size:0.8rem;color:rgba(255,255,255,0.8)">🔋 Batteries</div>
+          <div style="background:rgba(244,196,0,0.15);border:1px solid rgba(244,196,0,0.3);padding:8px 16px;border-radius:50px;font-size:0.8rem;color:rgba(255,255,255,0.8)">💡 Ampoules LED</div>
+          <div style="background:rgba(244,196,0,0.15);border:1px solid rgba(244,196,0,0.3);padding:8px 16px;border-radius:50px;font-size:0.8rem;color:rgba(255,255,255,0.8)">🔧 Installation</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;background:rgba(244,196,0,0.1);border:1px solid rgba(244,196,0,0.25);border-radius:16px;padding:20px;text-align:center">
+        <p style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--yellow);font-style:italic;margin-bottom:8px">"Avec Light of Life, nos enfants peuvent enfin étudier le soir à la lumière."</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.5)">— Une mère de famille, Belloc Fond'Oies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="section-badge">Notre École en Images</div>
+      <h2 class="section-title">La vie à CAB</h2>
+      <p class="section-sub" style="margin:0 auto">Des moments de formation, d'apprentissage, de créativité et de transformation communautaire.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item large">
+        <div class="gallery-img g1"><div style="position:relative;z-index:1">💻</div></div>
+        <div class="gallery-overlay"><span>Laboratoire Informatique</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g2"><div style="position:relative;z-index:1">🧵</div></div>
+        <div class="gallery-overlay"><span>Atelier Couture</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g3"><div style="position:relative;z-index:1">💄</div></div>
+        <div class="gallery-overlay"><span>Studio Cosmétologie</span></div>
+      </div>
+      <div class="gallery-item tall">
+        <div class="gallery-img g4" style="height:100%"><div style="position:relative;z-index:1">🎨</div></div>
+        <div class="gallery-overlay"><span>Sérigraphie</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g5"><div style="position:relative;z-index:1">🌍</div></div>
+        <div class="gallery-overlay"><span>Cours d'Anglais</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g6"><div style="position:relative;z-index:1">☀️</div></div>
+        <div class="gallery-overlay"><span>Projet Solaire</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g7"><div style="position:relative;z-index:1">🎓</div></div>
+        <div class="gallery-overlay"><span>Cérémonie de Diplôme</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img g8"><div style="position:relative;z-index:1">🤝</div></div>
+        <div class="gallery-overlay"><span>Vie Communautaire</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header reveal">
+      <div class="section-badge">Témoignages</div>
+      <h2 class="section-title">Des vies transformées</h2>
+      <p class="section-sub" style="margin:0 auto">La vraie mesure de notre impact, c'est le changement dans la vie de nos étudiants et de leurs familles.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "Grâce à CAB, j'ai appris la couture et j'ai pu ouvrir mon propre atelier. Aujourd'hui je fais vivre ma famille. CAB a changé ma vie pour toujours."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av1">👩</div>
+          <div class="author-info">
+            <strong>Marie-Claire J.</strong>
+            <span>Diplômée Couture • Belloc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "La formation en informatique m'a ouvert des portes que je n'aurais jamais imaginées. Je travaille maintenant dans un bureau à Port-au-Prince."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av2">👨</div>
+          <div class="author-info">
+            <strong>Jean-Pierre M.</strong>
+            <span>Diplômé Informatique</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "Le programme Light of Life a apporté l'électricité chez nous. Mes enfants peuvent étudier le soir. CAB est une vraie bénédiction pour notre communauté."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av3">👩</div>
+          <div class="author-info">
+            <strong>Roseline D.</strong>
+            <span>Mère de famille • Fond'Oies</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "L'anglais que j'ai appris à CAB m'a permis de travailler avec des ONG internationales. Je suis fière de ce que CAB m'a offert."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av4">👩</div>
+          <div class="author-info">
+            <strong>Claudette B.</strong>
+            <span>Diplômée Anglais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "La sérigraphie était ma passion mais je ne savais pas comment en vivre. CAB m'a formé et aujourd'hui je crée des t-shirts pour toute la région."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av5">👨</div>
+          <div class="author-info">
+            <strong>Frantz A.</strong>
+            <span>Diplômé Sérigraphie</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">
+          "Mon salon de beauté existe grâce à CAB. La formation en cosmétologie était excellente. Je recommande CAB à tous les jeunes de notre communauté."
+        </p>
+        <div class="testi-author">
+          <div class="author-avatar av6">👩</div>
+          <div class="author-info">
+            <strong>Yolande P.</strong>
+            <span>Diplômée Cosmétologie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-badge" style="background:rgba(244,196,0,0.15);color:var(--yellow)">Nous Contacter</div>
+      <h2>Commençons votre<br>transformation</h2>
+      <p>Rejoignez la famille CAB. Notre équipe est là pour vous guider dans votre parcours de formation et répondre à toutes vos questions.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <strong>Téléphone</strong>
+            <span>4919-2712</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <strong>Adresse</strong>
+            <span>Belloc Fond'Oies, Haïti</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">⏰</div>
+          <div>
+            <strong>Horaires</strong>
+            <span>Lun–Ven: 8h–17h | Sam: 8h–12h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <div class="map-icon">🗺️</div>
+        <p>Belloc Fond'Oies, Haïti</p>
+        <p style="font-size:0.75rem">Centre D'Apprentissage De Belloc</p>
+      </div>
+
+      <div class="social-links">
+        <a class="social-btn" href="#">📘 Facebook</a>
+        <a class="social-btn" href="#">📷 Instagram</a>
+        <a class="social-btn" href="#">▶️ YouTube</a>
+        <a class="social-btn" href="#">💬 WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Formulaire d'inscription</h3>
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" placeholder="Votre nom et prénom">
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="Votre numéro de téléphone">
+      </div>
+      <div class="form-group">
+        <label>Email (optionnel)</label>
+        <input type="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label>Programme souhaité</label>
+        <select>
+          <option value="">Choisir un programme...</option>
+          <option>Informatique Bureautique (6 mois)</option>
+          <option>Sérigraphie (3 mois)</option>
+          <option>Cosmétologie</option>
+          <option>Couture (12 mois)</option>
+          <option>Anglais</option>
+          <option>Light of Life (Programme Solaire)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message ou questions</label>
+        <textarea placeholder="Partagez vos questions ou motivations..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="handleSubmit(event)">✨ Envoyer ma demande</button>
+
+      <p style="text-align:center;font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:1rem">
+        🔒 Vos informations sont confidentielles et sécurisées.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/mnt/user-data/uploads/CAB_LOGO.jpg" alt="CAB" onerror="this.style.display='none'">
+      <p>Le Centre D'Apprentissage De Belloc forme les jeunes haïtiens et transforme des communautés grâce à l'éducation professionnelle et l'innovation sociale.</p>
+      <p style="margin-top:1rem;font-size:0.8rem;opacity:0.6;font-style:italic">"Proverbes 2:6"</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#formations">Formations</a></li>
+        <li><a href="#solar">Light of Life</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#testimonials">Témoignages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="#formations">Informatique</a></li>
+        <li><a href="#formations">Sérigraphie</a></li>
+        <li><a href="#formations">Cosmétologie</a></li>
+        <li><a href="#formations">Couture</a></li>
+        <li><a href="#formations">Anglais</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📞 4919-2712</a></li>
+        <li><a href="#">📍 Belloc, Haïti</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📷 Instagram</a></li>
+        <li><a href="#">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-logo">
+      <span>CAB</span>
+      <span style="font-size:0.75rem;color:rgba(255,255,255,0.6);font-family:'DM Sans',sans-serif;font-weight:400">Centre D'Apprentissage De Belloc</span>
+    </div>
+    <span>© 2024 CAB – Tous droits réservés | Belloc Fond'Oies, Haïti</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Counter Animation
+  const counters = document.querySelectorAll('.counter');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current);
+        }, 16);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObserver.observe(c));
+
+  // Smooth scroll to contact
+  function scrollToContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    const btn = e.target;
+    btn.textContent = '✅ Message envoyé! Nous vous contacterons bientôt.';
+    btn.style.background = 'linear-gradient(135deg, #2E7D32, #388E3C)';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.textContent = '✨ Envoyer ma demande';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 4000);
+  }
+
+  // Nav active state
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.12)';
+    } else {
+      nav.style.boxShadow = '0 2px 30px rgba(196,40,40,0.1)';
+    }
+  });
+</script>
+
+</body>
+</html>
